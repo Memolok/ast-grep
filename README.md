@@ -1,3 +1,6 @@
+> [!NOTE]
+> This is [Memolok](https://www.memolok.ai)'s fork of [ast-grep](https://github.com/ast-grep/ast-grep): upstream plus the reviewed patches listed in [PATCHES.md](PATCHES.md). For ast-grep itself, go to [upstream](https://github.com/ast-grep/ast-grep).
+
 <p align=center>
   <img src="https://ast-grep.github.io/logo.svg" alt="ast-grep"/>
 </p>
