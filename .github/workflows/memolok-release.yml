@@ -66,6 +66,11 @@ jobs:
             wheel: win_amd64
           - runner: macos-15
             wheel: macosx_*_arm64
+          # Zig lets a recent Linux build a wheel for older ones: glibc 2.28 and up, as upstream's wheels are.
+          - runner: ubuntu-24.04
+            wheel: manylinux_2_28_x86_64
+            with: --with ziglang==0.17.1
+            args: --zig --compatibility manylinux_2_28
     runs-on: ${{ matrix.runner }}
     env:
       BASE: ${{ needs.plan.outputs.base }}
@@ -80,7 +85,11 @@ jobs:
           cargo update --workspace
           git diff --stat
       - name: Build the wheel
-        run: $UV tool run "$MATURIN" build --release --locked --out dist
+        env:
+          WITH: ${{ matrix.with }}
+          ARGS: ${{ matrix.args }}
+        # WITH and ARGS hold several words or none, so they stay unquoted.
+        run: $UV tool run $WITH "$MATURIN" build --release --locked --out dist $ARGS
       - name: Install the wheel and try it
         env:
           UV_TOOL_DIR: ${{ runner.temp }}/uv-tools
