@@ -374,6 +374,43 @@ fn test_update_all_rewrites_every_script_in_html() -> Result<()> {
 }
 
 #[test]
+fn test_rewrite_keeps_code_after_pattern() -> Result<()> {
+  for (file, source, pattern, rewrite, expected) in [
+    (
+      "a.ts",
+      "if (a) { b() } else { c() }\n",
+      "if ($A) { $$$B }",
+      "if (!$A) { $$$B }",
+      "if (!a) { b() } else { c() }\n",
+    ),
+    (
+      "a.ts",
+      "return foo(a) /* keep */;\n",
+      "return foo($A)",
+      "return bar($A)",
+      "return bar(a) /* keep */;\n",
+    ),
+    (
+      "a.py",
+      "raise A(b) from error\n",
+      "raise A($$$B)",
+      "raise C($$$B)",
+      "raise C(b) from error\n",
+    ),
+  ] {
+    let dir = create_test_files([(file, source)])?;
+    Command::new(cargo_bin!())
+      .current_dir(dir.path())
+      .args(["-p", pattern, "-r", rewrite, "-U"])
+      .assert()
+      .success();
+    let updated = std::fs::read_to_string(dir.path().join(file))?;
+    assert_eq!(updated, expected);
+  }
+  Ok(())
+}
+
+#[test]
 fn test_inspect() -> Result<()> {
   let dir = create_test_files([("a.js", "alert(1)"), ("b.js", "alert(456)")])?;
   Command::new(cargo_bin!())
