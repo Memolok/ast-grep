@@ -21,7 +21,7 @@ use referent_rule::{ReferentRule, ReferentRuleError};
 use relational_rule::{Follows, Has, Inside, Precedes};
 
 use ast_grep_core::language::Language;
-use ast_grep_core::matcher::{KindMatcher, RegexMatcher, RegexMatcherError};
+use ast_grep_core::matcher::{KindMatcher, MatcherExt, RegexMatcher, RegexMatcherError};
 use ast_grep_core::meta_var::MetaVarEnv;
 use ast_grep_core::{Doc, Node, ops as o};
 use ast_grep_core::{MatchStrictness, Matcher, Pattern, PatternError};
@@ -347,6 +347,14 @@ impl Matcher for Rule {
   fn get_match_len<D: Doc>(&self, node: Node<'_, D>) -> Option<usize> {
     match self {
       Rule::Pattern(pattern) => pattern.get_match_len(node),
+      // every sub-rule matches this node, so replace up to the furthest match end
+      Rule::All(all) => (all.inner().iter())
+        .filter_map(|r| r.get_match_len(node.clone()))
+        .max(),
+      Rule::Any(any) => (any.inner().iter())
+        .find(|r| r.match_node(node.clone()).is_some())?
+        .get_match_len(node),
+      Rule::Matches(rule) => rule.get_match_len(node),
       _ => None,
     }
   }

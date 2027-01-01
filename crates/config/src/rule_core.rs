@@ -248,6 +248,10 @@ impl Matcher for RuleCore {
   fn potential_kinds(&self) -> Option<BitSet> {
     self.kinds.clone()
   }
+
+  fn get_match_len<D: Doc>(&self, node: Node<'_, D>) -> Option<usize> {
+    self.rule.get_match_len(node)
+  }
 }
 
 #[cfg(test)]
