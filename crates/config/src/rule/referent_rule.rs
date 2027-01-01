@@ -415,6 +415,16 @@ impl Matcher for ReferentRule {
         .flatten(),
     }
   }
+
+  fn get_match_len<D: Doc>(&self, node: Node<'_, D>) -> Option<usize> {
+    match &self.format {
+      ReferentFormat::Args(_) | ReferentFormat::Param => None,
+      ReferentFormat::IdRef => self
+        .eval_local(|r| r.get_match_len(node.clone()))
+        .or_else(|| self.eval_global(|r| r.get_match_len(node)))
+        .flatten(),
+    }
+  }
 }
 
 fn match_global_rule<'tree, D: Doc>(
