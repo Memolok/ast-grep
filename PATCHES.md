@@ -11,10 +11,9 @@ If you are looking for ast-grep itself, use [upstream](https://github.com/ast-gr
 
 ## Carried patches
 
-None yet.
-
 | Patch | Author | Source | Why it is here | Upstream status |
 | --- | --- | --- | --- | --- |
+| List nested types in Java, C# and Swift outlines | [AyazAI](https://github.com/AyazAI) | [ast-grep/ast-grep#3264](https://github.com/ast-grep/ast-grep/pull/3264) at `1ab2547f` | `ast-grep outline` leaves out types nested in a class, and lists their members as if they belonged to the outer class | Open |
 
 ## What gets in
 
@@ -22,7 +21,7 @@ Upstream, its open pull requests and other public forks are all considered. A pa
 
 - it is useful to the work we do with ast-grep;
 - every line of it has been reviewed;
-- ast-grep's own tests, formatting and lint checks pass with it applied.
+- ast-grep's own tests and formatting check pass with it applied, and it adds no lint failure that upstream's code does not already have.
 
 A patch that upstream declined is carried only with a reason, given in the table. Each patch keeps its original author. When upstream includes a patch, or solves the same problem another way, ours is dropped.
 
