@@ -14,12 +14,12 @@ The [difference between the two](https://github.com/Memolok/ast-grep/compare/mem
 
 ## Our own fixes
 
-Written by Memolok, for upstream to take. A fix that builds on a patch upstream has not merged yet is offered once it has.
+Written by Memolok, and offered to upstream.
 
-| Fix | Upstream pull request | Why it is here | Upstream status |
+| Fix | Offered upstream in | Why it is here | Upstream status |
 | --- | --- | --- | --- |
 | Pass clippy on Windows | [ast-grep/ast-grep#3280](https://github.com/ast-grep/ast-grep/pull/3280) | ast-grep's lint check fails on Windows, in code that is only compiled there | Open |
-| Keep the code after the pattern when a rule file has a fix | Not offered yet: it builds on [ast-grep/ast-grep#3257](https://github.com/ast-grep/ast-grep/pull/3257) and [ast-grep/ast-grep#3275](https://github.com/ast-grep/ast-grep/pull/3275) | `ast-grep scan` deletes code that the pattern does not mention, such as an `else` branch or a trailing comment. A fix that ends in `;` now needs a pattern that does too | Waiting for those two |
+| Keep the code after the pattern when a rule file has a fix | [ast-grep/ast-grep#3282](https://github.com/ast-grep/ast-grep/issues/3282), as an issue: it builds on [ast-grep/ast-grep#3257](https://github.com/ast-grep/ast-grep/pull/3257) and [ast-grep/ast-grep#3275](https://github.com/ast-grep/ast-grep/pull/3275) | `ast-grep scan` deletes code that the pattern does not mention, such as an `else` branch or a trailing comment. A fix that ends in `;` now needs a pattern that does too | Open |
 
 ## Fixes from others
 
