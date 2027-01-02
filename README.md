@@ -1,7 +1,9 @@
 > [!NOTE]
-> This is [Memolok](https://www.memolok.ai)'s fork of [ast-grep](https://github.com/ast-grep/ast-grep): upstream plus the reviewed patches listed in [PATCHES.md](PATCHES.md). For ast-grep itself, go to [upstream](https://github.com/ast-grep/ast-grep).
+> This is [Memolok](https://www.memolok.ai)'s fork of [ast-grep](https://github.com/ast-grep/ast-grep): upstream plus the reviewed patches listed in [PATCHES.md](PATCHES.md):
+> - **for ast-grep itself**, go to [upstream](https://github.com/ast-grep/ast-grep);
+> - **for installation notes and more information about the Memolok fork**, see [README-Memolok.md](README-Memolok.md).
 >
-> **We actively dogfood this fork.** Its [releases](https://github.com/Memolok/ast-grep/releases) are what we and our coding agents use to search and rewrite Memolok's own code, and the fixes we write come from problems, limitations, and gaps we meet doing that.
+> The rest of this page is upstream's own README, and its commands install upstream's ast-grep.
 
 <p align=center>
   <img src="https://ast-grep.github.io/logo.svg" alt="ast-grep"/>
