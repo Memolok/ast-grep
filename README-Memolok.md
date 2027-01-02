@@ -52,4 +52,8 @@ The other differences are in [PATCHES.md](PATCHES.md).
 
 ## Reporting a problem
 
-Please try [upstream's latest release](https://github.com/ast-grep/ast-grep/releases/latest) first. If the problem is there too, report it [to upstream](https://github.com/ast-grep/ast-grep/issues), where the fix helps everyone. This repository does not take issues.
+Please try [upstream's latest release](https://github.com/ast-grep/ast-grep/releases/latest) first. If the problem is there too, report it [to upstream](https://github.com/ast-grep/ast-grep/issues), where the fix helps everyone.
+
+If it happens only with this fork, [open an issue here](https://github.com/Memolok/ast-grep/issues/new/choose). Choose the blank one, because the bug report form is upstream's and requires a link to its playground, which does not run our version. Please include the version you have, the command, a short piece of code, what you got and what you expected.
+
+If it is a security problem that only this fork has, please [report it privately](https://github.com/Memolok/ast-grep/security/advisories/new) instead.
