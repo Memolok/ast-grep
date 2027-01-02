@@ -329,6 +329,59 @@ fn test_sg_scan_multiple_rules_in_one_file() -> Result<()> {
   Ok(())
 }
 
+#[test]
+fn test_fix_keeps_code_after_pattern() -> Result<()> {
+  let comment = "function f() { return foo(a) /* keep */; }\n";
+  let comment_kept = "function f() { return bar(a) /* keep */; }\n";
+  for (rule, fix, source, expected) in [
+    (
+      "{pattern: 'if ($A) { $$$B }'}",
+      "if (!$A) { $$$B }",
+      "if (a) { b() } else { c() }\n",
+      "if (!a) { b() } else { c() }\n",
+    ),
+    (
+      "{pattern: 'return foo($A)'}",
+      "return bar($A)",
+      comment,
+      comment_kept,
+    ),
+    (
+      "{pattern: 'return foo($A)', inside: {kind: statement_block}}",
+      "return bar($A)",
+      comment,
+      comment_kept,
+    ),
+    (
+      "{any: [{pattern: 'return baz($A)'}, {pattern: 'return foo($A)'}]}",
+      "return bar($A)",
+      comment,
+      comment_kept,
+    ),
+    ("{matches: call}", "return bar($A)", comment, comment_kept),
+    // a rule without a pattern still replaces the whole node
+    (
+      "{kind: return_statement}",
+      "return 1",
+      comment,
+      "function f() { return 1 }\n",
+    ),
+  ] {
+    let yaml = format!(
+      "id: test\nlanguage: ts\nutils: {{call: {{pattern: 'return foo($A)'}}}}\nrule: {rule}\nfix: '{fix}'\n"
+    );
+    let dir = create_test_files([("rule.yml", yaml.as_str()), ("a.ts", source)])?;
+    Command::new(cargo_bin!())
+      .current_dir(dir.path())
+      .args(["scan", "-r", "rule.yml", "-U", "a.ts"])
+      .assert()
+      .success();
+    let updated = std::fs::read_to_string(dir.path().join("a.ts"))?;
+    assert_eq!(updated, expected, "{rule}");
+  }
+  Ok(())
+}
+
 // see #517, #668
 #[test]
 fn test_sg_scan_py_empty_text() -> Result<()> {
