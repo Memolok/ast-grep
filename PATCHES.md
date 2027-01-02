@@ -8,7 +8,7 @@ If you are looking for ast-grep itself, use [upstream](https://github.com/ast-gr
 
 - `main` is an exact mirror of upstream's `main`. Nothing is ever committed to it here.
 - `memolok-dev` is upstream's `main` plus the patches below. Patches and upstream updates land here first, once they have been reviewed and tested.
-- `memolok` is the default branch, and holds what has been released. It changes only when `memolok-dev` is merged into it for a release.
+- `memolok` is the default branch, and holds what has been released. It changes only when `memolok-dev` is merged into it: for a release, or when documentation is the only difference between the two.
 
 The [difference between the two](https://github.com/Memolok/ast-grep/compare/memolok...memolok-dev) is what the *next* release will bring.
 
